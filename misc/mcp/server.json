@@ -9,13 +9,13 @@
     "subfolder": "misc/mcp"
   },
   "websiteUrl": "https://github.com/usamahz/cpu-performance-engineering/tree/main/misc/mcp",
-  "version": "0.1.1",
+  "version": "0.1.1+shared.1",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "cpu-perf",
-      "version": "0.1.1",
+      "version": "0.1.1+shared.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
