@@ -4,6 +4,11 @@
 
 [![Links](https://github.com/usamahz/cpu-performance-engineering/actions/workflows/links.yml/badge.svg)](https://github.com/usamahz/cpu-performance-engineering/actions/workflows/links.yml) [![Quality](https://github.com/usamahz/cpu-performance-engineering/actions/workflows/quality.yml/badge.svg)](https://github.com/usamahz/cpu-performance-engineering/actions/workflows/quality.yml) [![Entries](https://img.shields.io/badge/entries-304-1f6feb)](#contents) [![Benchmarks](https://img.shields.io/badge/benchmarks-14%20runnable-1f6feb)](misc/benchmarks/README.md) [![MCP](https://img.shields.io/badge/MCP-server-1f6feb)](misc/mcp/README.md) [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE) [![Stars](https://img.shields.io/github/stars/usamahz/cpu-performance-engineering?style=flat&color=555)](https://github.com/usamahz/cpu-performance-engineering/stargazers)
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/264078"><img src="https://trendshift.io/api/badge/trendshift/repositories/264078/daily?language=C" alt="Trendshift C Repository of the Day" width="250"></a>
+  <a href="https://trendshift.io/repositories/264078"><img src="https://trendshift.io/api/badge/trendshift/repositories/264078/weekly?language=C" alt="Trendshift C Repository of the Week" width="250"></a>
+</p>
+
 CPU performance engineering measures where a program spends time on the CPU
 and tests which changes improve it. The
 [reading path at cpuperf.com](https://cpuperf.com/learn/) orders primary
@@ -210,6 +215,14 @@ Where a design paper, the vendor manual and a measurement disagree about a core,
 - [Instruction tables: latencies, throughputs and micro-operation breakdowns](https://www.agner.org/optimize/instruction_tables.pdf) - States why its measured figures differ from the vendor's and names which latencies cannot be measured accurately.
 - [uops.info](https://uops.info/) - Where each latency, throughput and port entry links to its microbenchmark, so any value can be re-run.
 - [applecpu: Firestorm Overview](https://dougallj.github.io/applecpu/firestorm.html) - Measured per-instruction tables for an Apple AArch64 core, each entry linked to the counter experiment behind it.
+
+### Engineering methodologies
+
+- [Performance Verification of the AmpereOne CPU Core](https://arxiv.org/abs/2608.19300) - Describes the modern tools, flows, and methodologies of verifying the performance of a modern CPU core.
+
+- [The gem5 Simulator](https://arxiv.org/abs/2007.03152) - Overview of the most widely used performance simulation framework.
+
+- [Catscan: Visualizing Pipelines of CPU Performance Simulation](https://arxiv.org/abs/2610.02121) - Modern tool for CPU pipeline visualization and debug.
 
 ### What the manuals leave out
 
@@ -636,6 +649,7 @@ The measurement articles below state no compiler, flags or run count, so each is
 - [AWS Graviton Getting Started](https://github.com/aws/aws-graviton-getting-started) - Where AWS states which Neoverse core, ISA revision, mesh, caches and compiler flag each Graviton generation carries.
 - [Arm Neoverse V2 Core Software Optimization Guide](https://support.arm.com/documentation/109898/latest/) - Sets the pipeline widths and instruction timings of the core Graviton 4, Grace and Axion share.
 - [NVIDIA Grace Performance Tuning Guide](https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/index.html) - States the coherency fabric, LPDDR5X fit and MPAM cache and memory partitioning on Grace.
+- [NVIDIA Grace CPU Benchmarking Guide](https://nvidia.github.io/grace-cpu-benchmarking-guide/) - Sets the order of a Grace run: clock checked with an FMA kernel, then bandwidth by memory fit, then suites.
 - [Arm Neoverse N2 Core Software Optimization Guide](https://support.arm.com/documentation/109914/latest/) - States the timings and fusion rules of the narrower N line core in Cobalt 100 and Yitian.
 - [Ampere Altra Rev A1 64-Bit Multi-Core Processor Datasheet](https://amperecomputing.com/assets/Altra_Rev_A1_DS_v1_50_20240130_3375c3dec5_1c5d4604fa.pdf) - Where Ampere states the N1 part: private L2 per core, shared system cache, mesh and DDR4 fit.
 
@@ -694,7 +708,7 @@ Everything below is real but unproven: no item yet has all three of a written sp
 
 - [6th Gen AMD EPYC Server CPUs](https://newsroom.amd.com/news/aai-2026-6th-gen-epyc/) - The Zen 6 server family, so far a press release with no shipped part, pending shipment and a public run against Zen 5.
 - [Intel Xeon 6+ Processors](https://www.intel.com/content/www/us/en/products/details/processors/xeon/6-plus-series.html) - The E-core-only sockets after Sierra Forest, shipped with vendor multiples footnoted off the page, pending a public run.
-- [NVIDIA Vera CPU](https://www.nvidia.com/en-us/data-center/vera-cpu/) - Custom Arm cores with statically partitioned SMT and no architecture document, pending a specification and a public run.
+- [NVIDIA Vera Performance Tuning Guide](https://docs.nvidia.com/dccpu/vera-perf-tuning-guide/index.html) - States the Olympus core widths, SMT topology, PMU events and compiler target, pending a public run on the part.
 - [Arm Neoverse V3 Core Software Optimization Guide](https://support.arm.com/documentation/109678/latest/) - Vendor timing tables for the core shipped in Graviton 5 and previewed in Cobalt 200, pending a public run on the core.
 
 ### Memory and interconnect
